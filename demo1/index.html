@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flex布局 - 一行最多三列</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f7fa;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #2c3e50;
+        }
+        
+        .description {
+            text-align: center;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            color: #7f8c8d;
+        }
+        
+        /* Flex容器样式 */
+        .flex-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px; /* 列间距 */
+            justify-content: center;
+        }
+        
+        /* 列样式 - 默认三列 */
+        .flex-item {
+            flex: 1 1 calc(33.333% - 20px);
+            min-width: 300px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            padding: 25px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .flex-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .flex-item h3 {
+            color: #3498db;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+        }
+        
+        .flex-item p {
+            color: #555;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 992px) {
+            /* 中等屏幕 - 两列 */
+            .flex-item {
+                flex: 1 1 calc(50% - 20px);
+            }
+        }
+        
+        @media (max-width: 768px) {
+            /* 小屏幕 - 单列 */
+            .flex-item {
+                flex: 1 1 100%;
+            }
+        }
+        
+        .code-example {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 40px;
+            overflow-x: auto;
+        }
+        
+        .code-example h3 {
+            color: #e74c3c;
+            margin-bottom: 15px;
+        }
+        
+        .highlight {
+            color: #f39c12;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Flex布局实现一行最多三列</h1>
+        
+        <div class="description">
+            <p>这个示例展示了如何使用CSS Flexbox布局创建响应式网格系统，每行最多显示三列，并在不同屏幕尺寸下自适应调整。</p>
+        </div>
+        
+        <div class="flex-container">
+            <div class="flex-item">
+                <h3>项目 1</h3>
+                <p>这是第一个项目的内容。Flex布局使得创建响应式网格变得非常简单。</p>
+            </div>
+            <div class="flex-item">
+                <h3>项目 2</h3>
+                <p>这是第二个项目的内容。使用flex-wrap属性可以实现自动换行。</p>
+            </div>
+            <div class="flex-item">
+                <h3>项目 3</h3>
+                <p>这是第三个项目的内容。每行最多显示三列，当空间不足时会自动换行。</p>
+            </div>
+            <div class="flex-item">
+                <h3>项目 4</h3>
+                <p>这是第四个项目的内容。注意这一行已经换行，但仍然保持最多三列的布局。</p>
+            </div>
+            <div class="flex-item">
+                <h3>项目 5</h3>
+                <p>这是第五个项目的内容。Flex布局是现代CSS中非常强大的工具。</p>
+            </div>
+            <div class="flex-item">
+                <h3>项目 6</h3>
+                <p>这是第六个项目的内容。尝试调整浏览器窗口大小查看响应式效果。</p>
+            </div>
+        </div>
+        
+        <div class="code-example">
+            <h3>核心CSS代码</h3>
+            <pre><code>
+<span class="highlight">/* Flex容器 */</span>
+.flex-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+<span class="highlight">/* 列样式 - 默认三列 */</span>
+.flex-item {
+    flex: 1 1 calc(33.333% - 20px);
+    min-width: 300px;
+}
+
+<span class="highlight">/* 中等屏幕 - 两列 */</span>
+@media (max-width: 992px) {
+    .flex-item {
+        flex: 1 1 calc(50% - 20px);
+    }
+}
+
+<span class="highlight">/* 小屏幕 - 单列 */</span>
+@media (max-width: 768px) {
+    .flex-item {
+        flex: 1 1 100%;
+    }
+}
+            </code></pre>
+        </div>
+    </div>
+</body>
+</html>

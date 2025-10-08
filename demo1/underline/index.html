@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>underline</title>
+    <style>
+        .title{
+            color:blueviolet;
+            line-height: 2;
+        }
+        .title span{
+            /* background: linear-gradient(to right, #cf2525, #f10505) no-repeat; */
+            background-image: linear-gradient(to right, #cf2525, #f10505);
+            background-repeat: no-repeat;
+
+            background-size: 0% 2px;
+            background-position: right bottom;
+            transition: background-size 0.8s ease-in-out;
+        }
+        .title:hover span{
+            background-size: 100% 2px;
+            background-position-x: left;
+        }
+    </style>
+
+</head>
+<body>
+    <h2 class="title">
+        <span>
+            这是一个标题这是一个标题这是一个标
+            题这是一个标题这是一个标题 题这是一个标题这是一个标题 题这是一个标题这是一个标题 题这是一个标题这是一个标题 题这是一个标题这是一个标题
+        </span>
+    </h2>
+</body>
+</html>
