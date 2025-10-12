@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>drop upload</title>
+    <style>
+        .box{
+            width: 300px;
+            height: 200px;
+            border: 2px dashed #ccc;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: aquamarine;
+            margin: 50px auto;
+            position: relative;
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+        .box input[type="file"]{
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            position: absolute;
+            cursor: pointer;
+        }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="box">
+        <div class="desc">
+            Drop your file here or click to upload
+        </div>
+        <input type="file" name="file" id="file1" />
+      </div>
+    </div>
+    <script>
+        document.querySelector('#file1').onchange = async function(e){
+            const file = e.target.files[0];
+            console.log(file);
+            let a = await file.text();
+            console.log(a);
+        }
+    </script>
+  </body>
+</html>

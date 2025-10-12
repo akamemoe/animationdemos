@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>dropbox</title>
+    <style>
+        .container {
+            margin: 0 auto;
+            width: min(500px,100%);
+            padding: 1.5em;
+
+            background-color: #2a2f;
+            color: white;
+            cursor: pointer;
+            transition: .4s ease;
+
+            display: grid;
+            grid-template-rows: 1.5em 0fr;
+
+            border-radius: 10px;
+        }
+        .open{
+            grid-template-rows: 1.5em 1fr;
+        }
+        p{
+            margin-top: 1.5em;
+        }
+        .hidden{
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="summary">
+            HOAS ASF AS AS AS AS S ALSJF LAJS 
+            ASLFJA ASF LAJSF 
+        </div>
+        <div class="hidden">
+            <p>
+                In lobortis sanctus dignissim accusam takimata et clita diam et kasd consetetur sed ut sed nonumy 
+                euismod ut facilisi lorem luptatum stet lorem justo ipsum odio eos et et et lorem te dolor ut eirmod 
+                accusam et vero takimata clita est lorem dignissim amet lorem tempor lorem dolor dolor no takimata gubergren
+                eum ut sed in aliquip eirmod ea duo et labore amet et labore sit elitr takimata adipiscing accusam lorem dolor
+                dolor stet lorem stet sadipscing ipsum elit adipiscing ea voluptua duo sea ipsum dolore invidunt dolores sanctus sit 
+            </p>
+        </div>
+        
+
+    </div>
+    <script>
+        const container = document.querySelector('.container');
+        container.addEventListener('click',()=>{
+            container.classList.toggle('open');
+        })
+    </script>
+</body>
+</html>

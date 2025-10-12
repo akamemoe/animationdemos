@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>checkbox</title>
+</head>
+<body>
+    <style>
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            user-select: none;
+        }
+        .checkbox-container input {
+            display: none;
+        }
+        .custom-checkbox {
+            width: 20px;
+            height: 20px;
+            border: 2px solid #555;
+            border-radius: 4px;
+            margin-right: 10px;
+            position: relative;
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+        .checkbox-container input:checked + .custom-checkbox {
+            background-color: #4caf50;
+            border-color: #4caf50;
+        }
+        .custom-checkbox::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 6px;
+            width: 6px;
+            height: 12px;
+            border: solid white;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .checkbox-container input:checked + .custom-checkbox::after {
+            opacity: 1;
+        }
+
+        .demo input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            clip-path: circle(50%);
+            accent-color: green;
+            appearance: none;
+            background: #cacaca;
+            cursor: pointer;
+        }
+        .demo input[type="checkbox"]:checked {
+            appearance: none;
+        }
+    </style>
+
+    <label class="checkbox-container">
+        <input type="checkbox">
+        <span class="custom-checkbox"></span>
+        Check me!
+    </label>
+    <div class="demo">
+        <input type="checkbox" name="" id="">
+    </div>
+</body>
+</html>
